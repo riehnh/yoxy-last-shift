@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const box={Math,JSON,console};vm.createContext(box);
+for(const name of ['content.js','engine.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../game-src',name),'utf8'),box);
+const run=s=>vm.runInContext(s,box);
+run('var e=new TinEngine({},()=>.5); e.buy(); while(!e.state.currentCan.opened)e.tap()');
+const count=run('Object.values(e.state.collection).reduce((a,b)=>a+b,0)');assert.equal(count,1);assert.equal(run('e.sell()'),true);const money=run('e.state.money');assert.equal(run('e.sell()'),false);assert.equal(run('e.state.money'),money);
+run('var old={money:4321,totalOpened:75,treeLevels:{tap1:4},collection:{sprat:3},discovered:{sprat:true},catchPile:[{id:"sprat",mark:1}],currentCan:{opened:true,tierIndex:0,hp:0,maxHp:10,floorMark:1,loot:{fishId:"sprat",value:12,rarity:"common"}}};var raw=JSON.stringify(old);var loaded=new TinEngine(JSON.parse(raw));');assert.equal(run('loaded.state.money'),4321);assert.equal(run('loaded.state.collection.sprat'),3);assert.equal(run('loaded.state.catchPile'),undefined);assert.equal(run('JSON.stringify(old)'),run('raw'));assert.equal(run('loaded.sell()'),true);assert.equal(run('loaded.state.money'),4333);assert.equal(run('loaded.sell()'),false);
+console.log('PASS: direct sale after reveal, idempotent rewards, old saves preserve collection and pending loot without table pile');
+assert.equal(run('new TinEngine().finish("destroy")'),false);
+run('e=new TinEngine({vouchers:20,discovered:Object.fromEntries(["forbidden_can","golden_fish","leviathan","poseidon","atlantis_key","the_truth"].map(id=>[id,true]))});e.story()');assert(run('e.state.finaleUnlocked'));assert.equal(run('e.finish("escape")'),true);assert.equal(run('e.finish("join")'),false);assert.equal(run('e.state.finaleChoice'),'escape');assert.equal(run('e.state.finaleAuto'),10);
+assert.equal(run('new TinEngine({money:1e6}).buy(1e9)'),false);assert.equal(run('new TinEngine().upgrade("tap2")'),false);
+for(const name of ['ui.js','engine.js'])new vm.Script(fs.readFileSync(path.join(__dirname,'../game-src',name),'utf8'));
+const html=fs.readFileSync(path.join(__dirname,'../assets/game/index.html'),'utf8');assert(html.includes('function save()'));assert(html.includes('data-pref="haptic"'));assert(!html.includes('src="https://'));assert(!html.includes('/*UI*/'));
+console.log('PASS: UI syntax, offline document and haptic toggle');
+
+run("var crewGame=new TinEngine({money:20000});");assert.equal(run("crewGame.hire('missing')"),false);assert.equal(run("crewGame.hire('lena')"),true);assert.equal(run("crewGame.state.money"),18500);assert.equal(run("crewGame.hire('lena')"),false);assert.equal(run("crewGame.state.money"),18500);assert.equal(run("crewGame.bonus().income"),.15);assert.equal(run("new TinEngine(JSON.parse(JSON.stringify(crewGame.state))).bonus().income"),.15);assert.equal(run("new TinEngine({money:0}).hire('semen')"),false);run("crewGame.hire('semen');crewGame.hire('sprat');");assert.equal(run("crewGame.bonus().tap"),2);assert.equal(run("crewGame.bonus().luck"),.08);assert.equal(run("new TinEngine({money:4}).hire('lena')"),false);
+console.log('PASS: crew costs charged once, additive bonuses, persistence, invalid and unaffordable hires rejected');
+
+run("var manualBuy=new TinEngine({money:10000,treeLevels:{ao1:1,at1:1},automationEnabled:true},()=>.5);for(let i=0;i<2000;i++)manualBuy.tick(.1)");assert.equal(run('manualBuy.state.money'),10000);assert.equal(run('manualBuy.state.currentCan'),null);assert.equal(run('manualBuy.state.totalOpened'),0);
+run('manualBuy.buy(10);');assert.equal(run('manualBuy.state.money'),9950);assert.equal(run('manualBuy.state.reserve.count'),9);run('for(let i=0;i<40;i++)manualBuy.tick(.1)');assert(run('manualBuy.state.reserve.count<9'));run('for(let i=0;i<2000;i++)manualBuy.tick(.1)');assert.equal(run('manualBuy.state.currentCan'),null);assert.equal(run('manualBuy.state.reserve'),null);run('var finalMoney=manualBuy.state.money;for(let i=0;i<1000;i++)manualBuy.tick(.1)');assert.equal(run('manualBuy.state.money'),run('finalMoney'));
+console.log('PASS: automation finishes only the prepaid batch and never purchases a new tin');

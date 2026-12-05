@@ -1,0 +1,60 @@
+/* Art-direction slice: overhead kitchen, worn paper and brass controls. */
+body,#app{background:#24231c;color:#ded5b6}header{background:#24261e;border-bottom:1px solid #6c6d45;box-shadow:0 3px 15px #0005}header h1{font-family:Georgia,serif;color:#e3d8b2}.eyebrow,small,.muted{color:#a7aa83}.wallet{background:#3d3c28;color:#dfca86;border:1px solid #797347}.coin{background:#ac954d;border-color:#81723c;color:#4e472a}.card,.fish-card{background:#373a2e;color:#ded5b6;border-color:#5b6046;box-shadow:0 5px 0 #181d16}.fish-card .art{background:#242d23}.fish-card.locked{background:#2b3026;border-color:#61654d;color:#92987c}.page h2,.page h3{color:#e1d7b6}.page small,.page p{color:#b4b59a}.primary{background:linear-gradient(#b3aa6a,#827d45);color:#24291b;box-shadow:0 5px 0 #424b30;border:1px solid #d5c783}.primary:active{box-shadow:0 2px 0 #424b30}.secondary{background:#424a36;color:#ded8b4;border-color:#79805b}.chip,.tier{background:#3c4332;color:#c5c6a3}.tier.active{background:#707345;border-color:#c5b86b;color:#f0e2b6}.tier small{color:#c6c6a4}.nav{background:#232a20;border-top:1px solid #6c7450}.nav button{color:#a5ad8c}.nav button.active{background:#4b5339;color:#ddc88c}.modal{background:#d3c5a1;color:#302f23;border:2px solid #786f49}.modal p{color:#4d503c}.modal h2{font-family:Georgia,serif}.modal .eyebrow{color:#6b6c4a}.modal.discovery{background:radial-gradient(circle at 50% 25%,#e0ca7a,#bdb38d 75%)}.filters button{background:#414b39;color:#bdc4a9}.filters .active{background:#adac72;color:#252d21}.chapter p,.upgrade p{color:#bdc0a3}.upgrade .icon{background:#4a4b31}.aquarium{background:#4d4934;border-color:#82744b}.aquarium h3,.aquarium small{color:#ddd3ab}.mission{background:#303e2a;border-color:#6b7953;color:#b9c59e}.new-label{background:#777d45;color:#fff4ce}.sheet{background:#11180fba}.meter{background:#323e2b}.meter span{background:linear-gradient(90deg,#6e8d50,#b2b273)}.workbench{border-radius:8px}.work-top{background:#32372a;padding-bottom:12px}.work-info{background:#30382a}.work-info p{color:#b9bea4}.batch button{background:#46503a;color:#c4c9ad}.batch button.selected{background:#a7ad6e;color:#253020}.at-work .page{padding-bottom:155px}.scene{height:clamp(340px,53vh,540px);min-height:340px;background:#51401e url('/*TABLE*/') center center/cover no-repeat;margin-top:0;box-shadow:inset 0 0 70px #0008}.scene:before,.scene:after{display:none}.scene .can{width:min(72%,290px);height:65%;filter:drop-shadow(8px 13px 9px #0009);transform:rotate(-8deg)}.scene .can.idle{animation:none}.stage-glow{background:#c9ad4b;opacity:.13;filter:blur(40px)}.scene-test{position:absolute;z-index:3;left:12px;bottom:12px;min-height:34px;background:#252b20de;color:#d4cb9d;border:1px solid #908053;border-radius:4px;padding:7px 10px;font-size:11px}.work-top .eyebrow{font-size:9px}#sprat-guide{position:fixed;right:0;bottom:66px;z-index:8;width:108px;height:110px;border:0;background:none;padding:0;filter:drop-shadow(0 4px 4px #0008)}.sprat-closed,.sprat-open{position:absolute;inset:0;pointer-events:none}.sprat-closed svg,.sprat-open svg{width:100%;height:100%}.sprat-open{opacity:0}.speaking .sprat-closed{animation:mouth-closed .32s steps(1,end) infinite}.speaking .sprat-open{animation:mouth-open .32s steps(1,end) infinite}#sprat-speech{position:absolute;bottom:110px;right:10px;width:175px;padding:10px 12px;border:1px solid #756e45;border-radius:12px;background:#d9ceaa;color:#313425;font:12px/1.35 Georgia,serif;box-shadow:0 4px 16px #0006;text-align:left}#sprat-speech:after{content:'';position:absolute;right:32px;bottom:-9px;border-width:9px 7px 0;border-style:solid;border-color:#d9ceaa transparent transparent}#app:not(.at-work) #sprat-guide{display:none}.sheet:not([hidden])~#toast{z-index:35}@keyframes sprat-talk{from{transform:scaleX(-1) rotate(0)}to{transform:scaleX(-1) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){.speaking .sprat-jaw{animation:none}}
+
+@keyframes mouth-open{0%,55%{opacity:0}56%,100%{opacity:1}}@keyframes mouth-closed{0%,55%{opacity:1}56%,100%{opacity:0}}.scene .can{transform:rotate(-5deg);filter:drop-shadow(5px 9px 5px #0008)}
+
+/* Unified printed field-manual interface. */
+body{font-family:Georgia,"Times New Roman",serif;font-size:16px}
+button,select,.eyebrow,.wallet,small,.count,.rarity{font-family:system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
+.page p,.modal p{line-height:1.65}.eyebrow{letter-spacing:1.7px}
+.card,.fish-card,.modal,.aquarium,.mission{border-radius:5px}
+.primary,.secondary,.pill,.tier,.filters button,.batch button{border-radius:4px}
+.primary,.secondary{font-size:15px;letter-spacing:.2px}
+.card{border:1px solid #68694d;box-shadow:0 3px 8px #0004,inset 0 0 24px #12170d25}
+.nav{padding:7px 5px max(9px,env(safe-area-inset-bottom));box-shadow:0 -4px 12px #0004}
+.nav button{border-radius:3px;font-size:11px;min-height:64px;font-weight:650;border:1px solid transparent}
+.nav button span{height:30px;line-height:30px;margin-bottom:3px}
+.nav svg{width:25px;height:25px;vertical-align:middle}
+.nav button.active{background:#444c34;border-color:#89865a;box-shadow:inset 0 0 13px #151b1255;color:#e3cc91}
+.count{background:#595b3d;color:#e7dcb6;border:1px solid #8a855a;border-radius:3px}
+.fish-card .art{border-radius:3px;background:radial-gradient(#414936,#20271e);border-bottom:1px solid #62664a}
+.chapter{border-left-color:#96915e}.setting{border-color:#9c9069}
+#toast{background:#303926;color:#e5dab4;border:1px solid #8d885b;border-radius:4px}
+.empty-art{color:#999b78}.rarity{color:#c6ba7c}.fish-card h3{font-size:16px}
+@media(prefers-reduced-motion:reduce){.sprat-open{opacity:0!important}.sprat-closed{opacity:1!important}}
+
+.can svg,.hero-art svg,.art svg,#sprat-guide svg{overflow:hidden}
+
+.fish-card .art svg{overflow:hidden}.modal small{color:#626447}.setting input{accent-color:#7c814d}
+
+/* Workshop: one focal object and one primary action. */
+.at-work .page{padding:10px 12px 24px}.workbench{margin:0 0 10px}.work-top{padding:10px 12px;min-height:36px}.work-top .chip{padding:3px 8px;font-size:12px}.work-top .eyebrow{font-size:10px}
+.scene{height:clamp(210px,29vh,300px);min-height:210px}.scene .can{width:min(68%,240px);height:85%}.work-info{padding:12px}.loot-line{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.work-info h3{font-size:19px;margin:0}.work-info p{font-size:13px;margin:6px 0 10px;line-height:1.4}.work-info .primary{min-height:48px}.work-info .meter{margin:8px 0}
+.work-settings,.catch-drawer{background:#303729;border:1px solid #5b6248;border-radius:4px;padding:0 12px;margin:9px 0}.work-settings>summary,.catch-drawer>summary{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;padding:14px 0;min-height:46px}.work-settings .tier-tabs{margin-top:0}.shift-stats{display:flex;justify-content:space-between;margin-top:16px;gap:10px}.catch-drawer summary span{font-size:12px;color:#b8bc94;margin-left:8px}.catch-drawer .aquarium{margin:0 0 10px;border:0;padding:0;background:#292f23}.work-settings .tools{margin-top:10px}.work-settings .batch{margin:8px 0}.work-settings .tiny{font-size:13px}
+#sprat-guide{width:78px;height:80px;bottom:79px;right:2px}#sprat-speech{bottom:83px;right:6px;width:170px}
+@media(max-height:700px){.scene{min-height:160px;height:25vh}.work-top{padding:7px 10px}.work-info{padding:9px 12px}.work-info p{font-size:12px}.work-settings>summary,.catch-drawer>summary{min-height:42px;padding:12px 0}}
+
+.crew-section{margin-top:24px;padding-top:12px;border-top:1px solid #6b7151}.crew-card{display:grid;grid-template-columns:48px 1fr;gap:12px}.crew-card button{grid-column:1/-1}.crew-card p{font-size:14px;margin:6px 0}.crew-portrait{height:56px;display:grid;place-items:center;border:1px solid #939064;background:#252e21;color:#d7c58c;font:30px Georgia,serif;box-shadow:inset 0 0 14px #0005}
+
+/* One continuous tabletop, with transparent controls over the scene. */
+.at-work .page{position:relative;padding:0;overflow:hidden;background:#51401e url('/*TABLE*/') center/cover no-repeat}
+.at-work .workbench{position:absolute;inset:0 0 49px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0;overflow:hidden}
+.at-work .work-top{position:absolute;top:10px;left:12px;right:12px;z-index:4;padding:0;background:none;color:#f2e3bf;text-shadow:0 2px 3px #000}
+.at-work .work-top .chip{background:none;color:#f2e3bf;font-size:13px}
+.at-work .scene{position:absolute;inset:0;height:auto;min-height:0;margin:0;background:none;box-shadow:none;pointer-events:none}
+.at-work .scene .can{position:absolute;top:14%;left:50%;width:min(60%,240px);height:52%;max-height:270px;transform:translateX(-50%) rotate(-5deg);pointer-events:auto}
+.at-work .work-info{position:absolute;left:14px;right:14px;bottom:10px;z-index:4;padding:8px 0 0;background:none;color:#f4e4bf;text-shadow:0 2px 4px #000,0 0 9px #000}
+.at-work .work-info h3,.at-work .work-info p,.at-work .rarity{color:#f4e4bf!important}
+.at-work .work-info .primary,.at-work .work-settings button{background:transparent;box-shadow:none;border:0;border-bottom:1px solid #d5bd85;border-radius:0;color:#ffe8b7;text-shadow:0 2px 4px #000;font-weight:750}
+.at-work .work-info .primary{font-size:20px;min-height:48px}
+.at-work .work-info .primary:active{background:#e8c77a19;transform:none}
+.at-work .meter{height:4px;background:#1f1c15a0}.at-work .meter span{background:#d6bd7f}
+.at-work .work-settings{position:absolute;bottom:0;left:0;right:0;z-index:6;margin:0;padding:0 14px;border:0;border-radius:0;background:transparent;color:#ffe8b7;text-shadow:0 2px 4px #000}
+.at-work .work-settings>summary{min-height:48px;text-align:center;padding:15px 0;font-size:14px}
+.at-work .work-settings[open]{background:#22271af2;max-height:85%;overflow-y:auto;border-top:1px solid #89805b}
+.at-work .work-settings .tier.active{border-bottom:2px solid #e6ca82;background:#d1bb741a}
+.at-work .work-settings p,.at-work .work-settings small{color:#d7cba9}
+.at-work #game{position:absolute;left:0;bottom:160px;width:100%;height:100px;z-index:3;background:none;touch-action:none}
+.purchased-tins{position:absolute;top:65px;left:10px;width:75px;z-index:3;pointer-events:none}.stock-tin{display:block;width:70px;height:65px;margin-bottom:-42px;transform:rotate(calc(-15deg + var(--i)*12deg))}.stock-tin svg{width:100%;height:100%}.purchased-tins small{display:block;margin-top:45px;color:#fae3b0;text-align:center;text-shadow:0 2px 4px #000;font-size:12px}
+@media(max-height:650px){.at-work .scene .can{top:12%;height:43%}.at-work #game{bottom:135px;height:75px}.at-work .work-info p{margin:4px 0;font-size:12px}.at-work .work-info .primary{min-height:42px;font-size:18px}}
